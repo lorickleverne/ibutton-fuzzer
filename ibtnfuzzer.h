@@ -62,8 +62,8 @@ typedef struct {
     iBtnFuzzerScene current_scene;
     iBtnFuzzerScene previous_scene;
     NotificationApp* notify;
-    u_int8_t menu_index;
-    u_int8_t menu_proto_index;
+    uint8_t menu_index;
+    uint8_t menu_proto_index;
 
     FuriString* data_str;
     uint8_t data[8];
