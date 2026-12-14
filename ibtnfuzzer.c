@@ -1,5 +1,8 @@
 #include "ibtnfuzzer.h"
 
+// Build with the current SDK without fixing the original defects (kept for SonarQube analysis)
+#pragma GCC diagnostic warning "-Wincompatible-pointer-types"
+#pragma GCC diagnostic warning "-Wfree-nonheap-object"
 #include "scene/ibtnfuzzer_scene_entrypoint.h"
 #include "scene/ibtnfuzzer_scene_load_file.h"
 #include "scene/ibtnfuzzer_scene_select_field.h"
