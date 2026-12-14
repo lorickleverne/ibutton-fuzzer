@@ -37,7 +37,7 @@ jobs:
       - name: SonarQube Cloud scan
         uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.IBUTTON }}
         with:
           args: >
             -Dsonar.organization=lorickleverne
