@@ -1,0 +1,46 @@
+name: SonarQube Cloud (CI analysis with build)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    name: Build with ufbt and analyse with SonarQube Cloud
+    runs-on: ubuntu-latest
+    env:
+      BUILD_WRAPPER_OUT_DIR: bw-output
+    steps:
+      - name: Checkout (full history for accurate blame)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install ufbt
+        run: pip install ufbt
+
+      - name: Download Flipper Zero SDK (release channel)
+        run: ufbt update --channel=release
+
+      - name: Install SonarQube Build Wrapper
+        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v8.5.1
+
+      - name: Build the app under Build Wrapper
+        run: build-wrapper-linux-x86-64 --out-dir ${{ env.BUILD_WRAPPER_OUT_DIR }} ufbt faps
+
+      - name: SonarQube Cloud scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=lorickleverne
+            -Dsonar.projectKey=lorickleverne_ibutton-fuzzer
+            -Dsonar.cfamily.compile-commands=${{ env.BUILD_WRAPPER_OUT_DIR }}/compile_commands.json
+            -Dsonar.exclusions=bw-output/**
