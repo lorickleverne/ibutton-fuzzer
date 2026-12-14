@@ -123,7 +123,7 @@ void ibtnfuzzer_scene_entrypoint_on_draw(Canvas* canvas, iBtnFuzzerState* contex
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
 
-    if(context->main_menu_items != NULL) {
+    if(true){
         if(context->main_menu_items[context->menu_index] != NULL) {
             if(context->menu_index > iBtnFuzzerAttackDefaultValues) {
                 canvas_set_font(canvas, FontSecondary);
