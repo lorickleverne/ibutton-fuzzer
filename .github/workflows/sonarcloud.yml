@@ -5,37 +5,41 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   sonarqube:
-    name: Build with ufbt and analyse with SonarQube Cloud
+    name: Build and analyse with SonarQube Cloud
     runs-on: ubuntu-latest
     env:
       BUILD_WRAPPER_OUT_DIR: bw-output
     steps:
       - name: Checkout (full history for accurate blame)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
-          python-version: '3.x'
+          python-version: '3.12'
 
-      - name: Install ufbt
-        run: pip install ufbt
+      - name: Install ufbt (pinned version, wheels only)
+        run: pip install --only-binary :all: ufbt==0.2.6
 
       - name: Download Flipper Zero SDK (release channel)
         run: ufbt update --channel=release
 
       - name: Install SonarQube Build Wrapper
-        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v8.5.1
+        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
 
-      - name: Build the app under Build Wrapper
+      - name: Build under Build Wrapper
         run: build-wrapper-linux-x86-64 --out-dir ${{ env.BUILD_WRAPPER_OUT_DIR }} ufbt faps
 
       - name: SonarQube Cloud scan
-        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.IBUTTON }}
         with:
