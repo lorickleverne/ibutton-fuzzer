@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install ufbt (pinned version, wheels only)
-        run: pip install --only-binary :all: ufbt==0.2.6
+        run: 'pip install --only-binary :all: ufbt==0.2.6'
 
       - name: Download Flipper Zero SDK (release channel)
         run: ufbt update --channel=release
